@@ -179,7 +179,7 @@ function Invitation() {
         </div>
       </section>
 
-      {/* VALIMA */}
+      {/* VALIMA 
       <section className="relative px-4 py-24">
         <div className="mx-auto max-w-3xl text-center">
           <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }}>
@@ -214,7 +214,7 @@ function Invitation() {
             <MapPin className="h-4 w-4" /> Get Directions
           </a>
         </div>
-      </section>
+      </section>*/}
 
       {/* BLESSING */}
       <section className="relative px-4 py-24">
