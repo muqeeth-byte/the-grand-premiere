@@ -1,19 +1,33 @@
-import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
+import { createFileRoute } from "@tanstack/react-router";
 import { motion } from "framer-motion";
-import { Calendar, Clock, MapPin, Heart, Sparkles } from "lucide-react";
+import { CalendarDays, Clock3, Heart, MapPin, Sparkles } from "lucide-react";
+import type { ReactNode } from "react";
+import theatre from "@/assets/gallery-2.jpg";
+import { Button } from "@/components/ui/button";
 import { Curtain } from "@/components/Curtain";
 import { Countdown } from "@/components/Countdown";
 import { MusicToggle } from "@/components/MusicToggle";
 
+const venueQuery = "Laxmi Gardens, Hyderabad";
+const prayerQuery = "Masjid-e-Firdous, Hyderabad";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Mariya & Arshad — Wedding Reception · 04 July 2026" },
-      { name: "description", content: "A grand theatre of love. Join Mariya Jaweed & Mohammed Arshad for their wedding reception on 4 July 2026, Hyderabad." },
-      { property: "og:title", content: "Mariya & Arshad — Wedding Reception" },
-      { property: "og:description", content: "04 July 2026 · After Maghrib · Kings Palace, Gudimalkapur, Hyderabad" },
+      { title: "Azka & Sumair — Wedding Invitation · 13 December 2026" },
+      {
+        name: "description",
+        content:
+          "Celebrate the wedding of Azka and Sumair on 13 December 2026. Maghrib prayers at Masjid-e-Firdous, followed by the Nikah at Laxmi Gardens, Hyderabad.",
+      },
+      { property: "og:title", content: "Azka & Sumair — Wedding Invitation" },
+      {
+        property: "og:description",
+        content: "13 December 2026 · Maghrib at 6:00 PM · Laxmi Gardens, Hyderabad",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Invitation,
@@ -21,10 +35,10 @@ export const Route = createFileRoute("/")({
 
 function Divider() {
   return (
-    <div className="my-8 flex items-center justify-center gap-4 text-gold/70">
-      <span className="h-px w-16 bg-gradient-to-r from-transparent to-gold/60" />
+    <div className="my-6 flex items-center justify-center gap-4 text-primary/75" aria-hidden="true">
+      <span className="h-px w-14 bg-primary/45" />
       <Sparkles className="h-4 w-4" />
-      <span className="h-px w-16 bg-gradient-to-l from-transparent to-gold/60" />
+      <span className="h-px w-14 bg-primary/45" />
     </div>
   );
 }
@@ -34,223 +48,193 @@ function Invitation() {
   const [revealed, setRevealed] = useState(false);
 
   useEffect(() => {
-    if (opened) {
-      const t = setTimeout(() => setRevealed(true), 1800);
-      return () => clearTimeout(t);
-    }
+    if (!opened) return;
+    const timer = window.setTimeout(() => setRevealed(true), 2200);
+    return () => window.clearTimeout(timer);
   }, [opened]);
 
   return (
-    <main className="relative min-h-screen overflow-x-hidden">
+    <main className="relative min-h-screen overflow-x-hidden bg-background text-foreground">
       <Curtain open={opened} />
       <MusicToggle autoplayWhen={opened} />
 
-      {/* Pre-open splash */}
       {!opened && (
-        <div className="fixed inset-0 z-[60] flex items-center justify-center">
-          <motion.button
-            initial={{ opacity: 0, y: 20 }}
+        <div className="fixed inset-0 z-[60] flex items-center justify-center px-4">
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.6, duration: 1 }}
-            onClick={() => setOpened(true)}
-            className="group relative rounded-full border-2 border-gold/80 bg-burgundy-deep/40 px-10 py-4 font-display text-sm uppercase tracking-[0.4em] text-gold backdrop-blur-sm transition hover:bg-gold hover:text-burgundy-deep sm:text-base"
+            transition={{ delay: 0.55, duration: 0.9 }}
           >
-            <span className="absolute -inset-1 rounded-full bg-gold/20 opacity-0 blur-xl transition group-hover:opacity-100" />
-            <span className="relative">Raise the Curtain</span>
-          </motion.button>
+            <Button
+              type="button"
+              onClick={() => setOpened(true)}
+              variant="outline"
+              className="h-auto min-h-12 rounded-none border-primary/75 bg-background/75 px-7 py-4 font-display text-xs uppercase text-primary shadow-stage backdrop-blur-sm hover:bg-primary hover:text-primary-foreground sm:px-10 sm:text-sm"
+            >
+              Raise the Curtain
+            </Button>
+          </motion.div>
         </div>
       )}
 
-      {/* HERO */}
-      <section className="spotlight relative flex min-h-screen flex-col items-center justify-center px-4 py-20 text-center">
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: revealed ? 1 : 0 }}
-          transition={{ duration: 1.5 }}
-          className="relative mx-auto max-w-3xl"
-        >
-          <div dir="rtl" lang="ar" className="mb-3 text-3xl text-gold sm:text-4xl md:text-5xl" style={{ fontFamily: 'var(--font-arabic)' }}>
-            بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْم
-          </div>
-          <div className="mb-6 font-display text-[10px] uppercase tracking-[0.4em] text-gold/80 sm:text-xs">
-            In the Name of Allah, the Most Gracious, the Most Merciful
-          </div>
-          <p className="mx-auto max-w-2xl font-body text-base italic text-cream/90 sm:text-lg">
-            With gratitude to Almighty Allah SWT, we seek your gracious presence and valuable blessings on the joyful occasion of the marriage of our beloved daughter
-          </p>
+      <section className="stage-scene relative flex min-h-[90svh] flex-col items-center justify-center overflow-hidden px-5 py-16 text-center sm:min-h-[92svh] sm:px-8">
+        <img src={theatre} alt="" aria-hidden="true" className="stage-image absolute inset-0 h-full w-full object-cover" />
+        <div className="stage-wash absolute inset-0" aria-hidden="true" />
+        <div className="stage-light absolute inset-0" aria-hidden="true" />
+        <div className="stage-frame absolute inset-3 sm:inset-6" aria-hidden="true" />
 
-          <div className="relative py-8">
-            <motion.h1
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: revealed ? 1 : 0, scale: revealed ? 1 : 0.9 }}
-              transition={{ duration: 1.2, delay: 0.3 }}
-              className="relative font-script text-6xl leading-none text-gold-gradient sm:text-8xl md:text-9xl"
-            >
-              Mariya
-            </motion.h1>
-            <div className="relative my-2 flex items-center justify-center gap-3">
-              <span className="h-px w-12 bg-gold/60" />
-              <Heart className="h-4 w-4 text-gold animate-shimmer" />
-              <span className="font-display text-xs uppercase tracking-[0.4em] text-gold">&</span>
-              <Heart className="h-4 w-4 text-gold animate-shimmer" />
-              <span className="h-px w-12 bg-gold/60" />
-            </div>
-            <motion.h1
-              initial={{ opacity: 0, scale: 0.9 }}
-              animate={{ opacity: revealed ? 1 : 0, scale: revealed ? 1 : 0.9 }}
-              transition={{ duration: 1.2, delay: 0.6 }}
-              className="relative font-script text-6xl leading-none text-gold-gradient sm:text-8xl md:text-9xl"
-            >
-              Arshad
-            </motion.h1>
-          </div>
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: revealed ? 1 : 0, y: revealed ? 0 : 18 }}
+          transition={{ duration: 1.1 }}
+          className="relative z-10 mx-auto w-full max-w-4xl"
+        >
+          <p dir="rtl" lang="ar" className="mb-2 font-arabic text-3xl text-primary sm:text-4xl">
+            بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْم
+          </p>
+          <p className="font-display text-[10px] uppercase text-foreground/90 sm:text-xs">
+            In the Name of Allah, the Most Gracious, the Most Merciful
+          </p>
 
           <Divider />
 
-          <p className="mt-3 font-body text-base text-cream/80 sm:text-lg">
-            Your presence will be a privilege<br />
-            and your prayers would be an asset for us
+          <p className="mx-auto max-w-2xl font-body text-lg italic leading-relaxed text-foreground sm:text-xl">
+            With gratitude to Almighty Allah SWT, we seek your gracious presence and valuable
+            blessings on the joyful occasion of the marriage of our beloved daughter
           </p>
-          <p className="mt-4 font-display text-sm uppercase tracking-[0.3em] text-gold sm:text-base">
+
+          <div className="py-5 sm:py-7">
+            <h1 className="font-script text-7xl leading-none text-primary sm:text-8xl md:text-9xl">
+              Azka
+            </h1>
+            <div className="my-1 flex items-center justify-center gap-3 text-primary" aria-hidden="true">
+              <span className="h-px w-10 bg-primary/60" />
+              <Heart className="h-4 w-4 animate-shimmer" />
+              <span className="font-display text-sm">&amp;</span>
+              <Heart className="h-4 w-4 animate-shimmer" />
+              <span className="h-px w-10 bg-primary/60" />
+            </div>
+            <p className="font-script text-7xl leading-none text-primary sm:text-8xl md:text-9xl">
+              Sumair
+            </p>
+          </div>
+
+          <p className="font-body text-lg text-foreground/90 sm:text-xl">
+            Your presence will be a privilege and your prayers would be an asset for us
+          </p>
+          <p className="mt-3 font-display text-xs uppercase text-primary sm:text-sm">
             Mrs &amp; Mr Mohammed Abdul Wahed Jaweed
           </p>
-          <p className="mt-6 font-body text-base italic text-cream/75 sm:text-lg">
-            Together with our family and loved ones,<br />we look forward to welcoming you.
+          <p className="mt-4 font-body text-lg italic text-foreground/85 sm:text-xl">
+            Together with our family and loved ones, we look forward to welcoming you.
           </p>
-        </motion.div>
+          <p className="mt-5 font-display text-xs uppercase text-primary sm:text-sm">
+            13 December 2026
+          </p>
 
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: revealed ? 1 : 0, y: revealed ? 0 : 30 }}
-          transition={{ duration: 1, delay: 1.2 }}
-          className="mt-16 w-full max-w-2xl"
-        >
-          <p className="mb-4 text-center text-xs uppercase tracking-[0.4em] text-gold/80">
-            The curtain rises in
-          </p>
-          <Countdown />
+          <div className="mx-auto mt-9 w-full max-w-2xl">
+            <p className="mb-4 font-display text-[10px] uppercase text-primary sm:text-xs">
+              Maghrib prayers begin in
+            </p>
+            <Countdown />
+          </div>
         </motion.div>
       </section>
 
-      {/* RECEPTION */}
-      <section className="relative px-4 py-24">
-        <div className="mx-auto max-w-3xl text-center">
-          <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }}>
-            <p className="text-xs uppercase tracking-[0.5em] text-gold"></p>
-            <h2 className="mt-4 font-display text-4xl text-gold-gradient sm:text-6xl">Wedding Reception</h2>
-            <Divider />
-            <div className="grid gap-6 sm:grid-cols-3">
-              <EventCard icon={<Calendar />} label="Date" value="04 July 2026" />
-              <EventCard icon={<Clock />} label="Time" value="After Isha" />
-              <EventCard icon={<MapPin />} label="Venue" value="Kings Palace" />
-            </div>
-            <div className="mt-6 inline-block rounded-lg border border-gold/40 bg-burgundy-deep/50 px-6 py-4 backdrop-blur">
-              <p className="font-display text-sm uppercase tracking-[0.3em] text-gold sm:text-base">
-                Isha Prayers in Jamat @ 8:30 PM
-              </p>
-              <p className="mt-2 font-body text-base italic text-cream/85 sm:text-lg">
-                Majlis e Nikah after the Isha
-              </p>
-            </div>
-            <p className="mt-8 font-body text-lg italic text-cream/90 sm:text-xl">
-              12-2-706, Ushodaya Colony, Gudi Malkapur Rd,<br />Gudimalkapur, Hyderabad, Telangana 500008
-            </p>
-            
-          </motion.div>
-
-          <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }} className="mt-10 overflow-hidden rounded-lg border border-gold/40 shadow-[0_0_40px_rgba(201,168,76,0.2)]">
-            <iframe
-              title="Wedding Reception Venue"
-              src="https://maps.google.com/maps?q=Kings%20Palace%20Gudimalkapur%20Hyderabad&t=&z=15&ie=UTF8&iwloc=&output=embed"
-              width="100%"
-              height="320"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              className="block w-full grayscale-[40%] contrast-[1.1] border-none"
-            />
-          </motion.div>
-          <a
-            href="https://www.google.com/maps/dir/?api=1&destination=Kings+Palace+Gudimalkapur+Hyderabad"
-            target="_blank" rel="noreferrer"
-            className="mt-4 inline-flex items-center gap-2 rounded-full border border-gold/60 px-6 py-2 text-xs uppercase tracking-[0.3em] text-gold transition hover:bg-gold hover:text-burgundy-deep"
-          >
-            <MapPin className="h-4 w-4" /> Get Directions
-          </a>
-        </div>
-      </section>
-
-      {/* VALIMA 
-      <section className="relative px-4 py-24">
-        <div className="mx-auto max-w-3xl text-center">
-          <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }}>
-            <p className="text-xs uppercase tracking-[0.5em] text-gold"></p>
-            <h2 className="mt-4 font-display text-4xl text-gold-gradient sm:text-6xl">Valima</h2>
-            <Divider />
-            <div className="grid gap-6 sm:grid-cols-2">
-              <EventCard icon={<Calendar />} label="Date" value="06 July 2026" />
-              <EventCard icon={<MapPin />} label="Venue" value="Kashish Palace" />
-            </div>
-            <p className="mt-8 font-body text-lg italic text-cream/90 sm:text-xl">
-              Kashish Palace, Hyderabad
-            </p>
-          </motion.div>
-
-          <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }} className="mt-10 overflow-hidden rounded-lg border border-gold/40 shadow-[0_0_40px_rgba(201,168,76,0.2)]">
-            <iframe
-              title="Valima Venue"
-              src="https://maps.google.com/maps?q=Kashish%20Palace%20Hyderabad&t=&z=15&ie=UTF8&iwloc=&output=embed"
-              width="100%"
-              height="320"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              className="block w-full grayscale-[40%] contrast-[1.1] border-none"
-            />
-          </motion.div>
-          <a
-            href="https://www.google.com/maps/dir/?api=1&destination=Kashish+Palace+Hyderabad"
-            target="_blank" rel="noreferrer"
-            className="mt-4 inline-flex items-center gap-2 rounded-full border border-gold/60 px-6 py-2 text-xs uppercase tracking-[0.3em] text-gold transition hover:bg-gold hover:text-burgundy-deep"
-          >
-            <MapPin className="h-4 w-4" /> Get Directions
-          </a>
-        </div>
-      </section>*/}
-
-      {/* BLESSING */}
-      <section className="relative px-4 py-24">
-        <div className="mx-auto max-w-3xl text-center">
-          <p className="text-xs uppercase tracking-[0.5em] text-gold">A Prayer</p>
+      <section className="event-section relative px-5 py-20 sm:px-8 sm:py-24" aria-labelledby="wedding-title">
+        <div className="mx-auto max-w-5xl text-center">
+          <p className="font-display text-xs uppercase text-primary">The celebration</p>
+          <h2 id="wedding-title" className="mt-3 font-display text-3xl text-primary sm:text-5xl">
+            Wedding Ceremony
+          </h2>
           <Divider />
-          <p className="font-body text-xl italic text-cream/90 sm:text-2xl">
+
+          <div className="grid border-y border-primary/25 sm:grid-cols-3">
+            <EventDetail icon={<CalendarDays />} label="Date" value="13 December 2026" />
+            <EventDetail icon={<Clock3 />} label="Maghrib Jamat" value="6:00 PM" />
+            <EventDetail icon={<MapPin />} label="Venue" value="Laxmi Gardens" />
+          </div>
+
+          <div className="mx-auto mt-8 max-w-3xl border-l-2 border-primary/70 bg-secondary/75 px-5 py-5 text-left sm:px-8">
+            <p className="font-display text-sm text-primary sm:text-base">
+              Maghrib prayers in Jamat at Masjid-e-Firdous · 6:00 PM
+            </p>
+            <p className="mt-2 font-body text-lg italic text-foreground/90 sm:text-xl">
+              Majlis-e-Nikah after Maghrib
+            </p>
+          </div>
+
+          <p className="mt-8 font-body text-lg italic text-foreground/90 sm:text-xl">
+            Laxmi Gardens · Hyderabad
+          </p>
+
+          <div className="stage-map-frame mt-8 overflow-hidden">
+            <iframe
+              title="Laxmi Gardens in Hyderabad"
+              src={`https://maps.google.com/maps?q=${encodeURIComponent(venueQuery)}&t=&z=15&ie=UTF8&iwloc=&output=embed`}
+              width="100%"
+              height="360"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              className="block h-64 w-full border-0 sm:h-80"
+            />
+          </div>
+
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
+            <Button asChild variant="outline" className="h-auto min-h-10 rounded-none border-primary/55 bg-background/60 px-5 py-3 text-xs uppercase text-primary hover:bg-primary hover:text-primary-foreground">
+              <a
+                href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(venueQuery)}`}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <MapPin aria-hidden="true" /> Laxmi Gardens directions
+              </a>
+            </Button>
+            <Button asChild variant="outline" className="h-auto min-h-10 rounded-none border-primary/55 bg-background/60 px-5 py-3 text-xs uppercase text-primary hover:bg-primary hover:text-primary-foreground">
+              <a
+                href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(prayerQuery)}`}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <MapPin aria-hidden="true" /> Masjid-e-Firdous directions
+              </a>
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      <section className="relative px-5 py-20 text-center sm:px-8 sm:py-24" aria-labelledby="blessing-title">
+        <div className="mx-auto max-w-3xl">
+          <p className="font-display text-xs uppercase text-primary">A prayer</p>
+          <h2 id="blessing-title" className="sr-only">A blessing for the couple</h2>
+          <Divider />
+          <p className="font-body text-xl italic text-foreground/90 sm:text-2xl">
             May Allah bless and guide the would-be couple to the best of
           </p>
-          <p className="mt-5 font-display text-base uppercase tracking-[0.3em] text-gold-gradient sm:text-lg">
-            Companionship · Love · Understanding<br />Happiness · Prosperity · Success
+          <p className="mt-4 font-display text-sm uppercase leading-relaxed text-primary sm:text-base">
+            Companionship · Love · Understanding · Happiness · Prosperity · Success
           </p>
-          <p className="mt-6 font-script text-4xl text-gold sm:text-5xl">Aameen</p>
+          <p className="mt-5 font-script text-5xl text-primary">Aameen</p>
         </div>
       </section>
 
-      {/* FOOTER */}
-      <footer className="relative px-4 pb-12 pt-16 text-center">
+      <footer className="border-t border-primary/20 px-5 pb-10 pt-12 text-center sm:px-8">
         <Divider />
-        <p className="font-script text-4xl text-gold-gradient sm:text-5xl">Mariya & Arshad</p>
-        <p className="mt-3 text-xs uppercase tracking-[0.4em] text-cream/60">
-          We await your presence · 04 · 07 · 2026
-        </p>
+        <p className="font-script text-5xl text-primary sm:text-6xl">Azka &amp; Sumair</p>
+        <p className="mt-3 font-display text-xs uppercase text-foreground/65">13 December 2026</p>
       </footer>
     </main>
   );
 }
 
-function EventCard({ icon, label, value }: { icon: React.ReactNode; label: string; value: string }) {
+function EventDetail({ icon, label, value }: { icon: ReactNode; label: string; value: string }) {
   return (
-    <div className="group relative rounded-lg border border-gold/40 bg-burgundy-deep/60 p-6 backdrop-blur transition hover:border-gold hover:shadow-[0_0_30px_rgba(201,168,76,0.25)]">
-      <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-full border border-gold/60 text-gold">
+    <article className="px-3 py-7 sm:px-6 sm:py-9">
+      <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full border border-primary/50 text-primary">
         {icon}
       </div>
-      <div className="text-[10px] uppercase tracking-[0.3em] text-cream/60">{label}</div>
-      <div className="mt-2 font-display text-lg text-gold sm:text-xl">{value}</div>
-    </div>
+      <p className="mt-3 font-display text-[10px] uppercase text-foreground/65">{label}</p>
+      <p className="mt-2 font-display text-base text-primary sm:text-lg">{value}</p>
+    </article>
   );
 }
