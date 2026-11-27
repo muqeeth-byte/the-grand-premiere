@@ -123,7 +123,7 @@ function Invitation() {
             Your presence will be a privilege and your prayers would be an asset for us
           </p>
           <p className="mt-3 font-display text-xs uppercase text-primary sm:text-sm">
-            Mrs &amp; Mr Mohammed Abdul Wahed Jaweed
+            MRS &amp; MR ABDUL MAJEED
           </p>
           <p className="mt-4 font-body text-lg italic text-foreground/85 sm:text-xl">
             Together with our family and loved ones, we look forward to welcoming you.
