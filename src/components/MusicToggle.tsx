@@ -40,7 +40,7 @@ export function MusicToggle({ autoplayWhen }: { autoplayWhen: boolean }) {
       initial={{ opacity: 0, scale: 0.8 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ delay: 3 }}
-      className="fixed bottom-5 right-5 z-40"
+      className="fixed right-5 top-5 z-40"
     >
       <Button
         type="button"

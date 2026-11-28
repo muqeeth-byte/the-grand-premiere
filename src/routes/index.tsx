@@ -103,8 +103,8 @@ function Invitation() {
             blessings on the joyful occasion of the marriage of our beloved daughter
           </p>
 
-          <div className="py-5 sm:py-7">
-            <h1 className="font-script text-7xl leading-none text-primary sm:text-8xl md:text-9xl">
+          <div className="py-4 sm:py-5 md:flex md:items-center md:justify-center md:gap-5">
+            <h1 className="font-script text-7xl leading-none text-primary sm:text-8xl md:text-8xl">
               Azka
             </h1>
             <div className="my-1 flex items-center justify-center gap-3 text-primary" aria-hidden="true">
@@ -114,7 +114,7 @@ function Invitation() {
               <Heart className="h-4 w-4 animate-shimmer" />
               <span className="h-px w-10 bg-primary/60" />
             </div>
-            <p className="font-script text-7xl leading-none text-primary sm:text-8xl md:text-9xl">
+            <p className="font-script text-7xl leading-none text-primary sm:text-8xl md:text-8xl">
               Sumair
             </p>
           </div>
