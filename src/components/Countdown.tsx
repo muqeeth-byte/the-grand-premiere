@@ -1,50 +1,51 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 
-export const WEDDING_STARTS_AT = "2026-12-13T18:00:00+05:30";
-const TARGET = new Date(WEDDING_STARTS_AT).getTime();
+const TARGET = new Date("2026-07-04T19:30:00+05:30").getTime();
 
-function calculateTimeLeft() {
-  const difference = Math.max(0, TARGET - Date.now());
+function calc() {
+  const diff = Math.max(0, TARGET - Date.now());
   return {
-    days: Math.floor(difference / 86400000),
-    hours: Math.floor((difference / 3600000) % 24),
-    minutes: Math.floor((difference / 60000) % 60),
-    seconds: Math.floor((difference / 1000) % 60),
+    days: Math.floor(diff / 86400000),
+    hours: Math.floor((diff / 3600000) % 24),
+    minutes: Math.floor((diff / 60000) % 60),
+    seconds: Math.floor((diff / 1000) % 60),
   };
 }
 
 export function Countdown() {
-  const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
+  const [mounted, setMounted] = useState(false);
+  const [t, setT] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
 
   useEffect(() => {
-    setTimeLeft(calculateTimeLeft());
-    const interval = window.setInterval(() => setTimeLeft(calculateTimeLeft()), 1000);
-    return () => window.clearInterval(interval);
+    setMounted(true);
+    setT(calc());
+    const id = setInterval(() => setT(calc()), 1000);
+    return () => clearInterval(id);
   }, []);
 
   const units: Array<[string, number]> = [
-    ["Days", timeLeft.days],
-    ["Hours", timeLeft.hours],
-    ["Minutes", timeLeft.minutes],
-    ["Seconds", timeLeft.seconds],
+    ["Days", t.days],
+    ["Hours", t.hours],
+    ["Minutes", t.minutes],
+    ["Seconds", t.seconds],
   ];
-
   return (
-    <div className="grid grid-cols-4 gap-2 sm:gap-4" aria-label="Countdown to the wedding ceremony">
-      {units.map(([label, value], index) => (
+    <div className="grid grid-cols-4 gap-3 sm:gap-6">
+      {units.map(([label, val], i) => (
         <motion.div
           key={label}
-          initial={{ opacity: 0, y: 14 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ delay: index * 0.08 }}
-          className="border border-primary/30 bg-background/65 px-2 py-3 text-center backdrop-blur-sm sm:px-4 sm:py-4"
+          transition={{ delay: i * 0.1 }}
+          className="relative rounded-lg border border-gold/40 bg-burgundy-deep/70 px-2 py-4 text-center backdrop-blur sm:px-6 sm:py-6"
         >
-          <div className="font-display text-2xl text-primary sm:text-4xl">
-            {String(value).padStart(2, "0")}
+          <div className="absolute inset-0 rounded-lg bg-gradient-to-b from-gold/5 to-transparent" />
+          <div className="relative font-display text-2xl font-semibold text-gold sm:text-5xl">
+            {String(val).padStart(2, "0")}
           </div>
-          <div className="mt-1 font-display text-[9px] uppercase text-foreground/75 sm:text-[10px]">
+          <div className="relative mt-1 text-[10px] uppercase tracking-[0.25em] text-cream/70 sm:text-xs">
             {label}
           </div>
         </motion.div>
