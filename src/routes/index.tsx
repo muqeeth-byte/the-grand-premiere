@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { Calendar, Clock, MapPin, Heart, Sparkles } from "lucide-react";
 import { Curtain } from "@/components/Curtain";
 import { Countdown } from "@/components/Countdown";
-import { MusicToggle } from "@/components/MusicToggle";
+
 
 
 export const Route = createFileRoute("/")({
@@ -43,7 +43,7 @@ function Invitation() {
   return (
     <main className="relative min-h-screen overflow-x-hidden">
       <Curtain open={opened} />
-      <MusicToggle autoplayWhen={opened} />
+    
 
       {/* Pre-open splash */}
       {!opened && (
