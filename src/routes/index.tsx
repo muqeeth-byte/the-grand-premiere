@@ -170,7 +170,7 @@ function Invitation() {
             />
           </motion.div>
           <a
-            href="https://www.google.com/maps/dir/?api=1&destination=Kings+Palace+Gudimalkapur+Hyderabad"
+            href="https://www.google.com/maps/place/Laxmi+Gardens+Function+Hall/@17.3473357,78.5169214,17z/data=!4m14!1m7!3m6!1s0x3bcb9862b4eb27fb:0x4664a46c2480a709!2sLaxmi+Gardens+Function+Hall!8m2!3d17.3473341!4d78.5191087!16s%2Fg%2F1tdnjkx2!3m5!1s0x3bcb9862b4eb27fb:0x4664a46c2480a709!8m2!3d17.3473341!4d78.5191087!16s%2Fg%2F1tdnjkx2?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D"
             target="_blank" rel="noreferrer"
             className="mt-4 inline-flex items-center gap-2 rounded-full border border-gold/60 px-6 py-2 text-xs uppercase tracking-[0.3em] text-gold transition hover:bg-gold hover:text-burgundy-deep"
           >
