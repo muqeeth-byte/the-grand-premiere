@@ -160,14 +160,14 @@ function Invitation() {
 
           <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }} className="mt-10 overflow-hidden rounded-lg border border-gold/40 shadow-[0_0_40px_rgba(201,168,76,0.2)]">
             <iframe
-              title="Wedding Reception Venue"
-              src="https://www.google.com/maps/place/Laxmi+Gardens+Function+Hall/@17.3473357,78.5169214,17z/data=!4m14!1m7!3m6!1s0x3bcb9862b4eb27fb:0x4664a46c2480a709!2sLaxmi+Gardens+Function+Hall!8m2!3d17.3473341!4d78.5191087!16s%2Fg%2F1tdnjkx2!3m5!1s0x3bcb9862b4eb27fb:0x4664a46c2480a709!8m2!3d17.3473341!4d78.5191087!16s%2Fg%2F1tdnjkx2?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D"
-              width="100%"
-              height="320"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              className="block w-full grayscale-[40%] contrast-[1.1] border-none"
-            />
+  title="Wedding Reception Venue"
+  src="https://maps.google.com/maps?q=Laxmi+Gardens+Function+Hall+Champapet+Hyderabad&t=&z=15&ie=UTF8&iwloc=&output=embed"
+  width="100%"
+  height="320"
+  loading="lazy"
+  referrerPolicy="no-referrer-when-downgrade"
+  className="block w-full grayscale-[40%] contrast-[1.1] border-none"
+/>
           </motion.div>
           <a
             href="https://www.google.com/maps/dir/17.3473792,78.5547264/Laxmi+Gardens+Function+Hall,+Garden+Street,+17-1-382%2FK%2F6%2F9%2610,+Nagarjuna+Sagar+Ring+Rd,+Dhani+Nagar,+Saroor+Nagar+East,+Champapet,+Hyderabad,+Telangana+500079/@17.3456404,78.5354782,14z/data=!3m1!4b1!4m9!4m8!1m1!4e1!1m5!1m1!1s0x3bcb9862b4eb27fb:0x4664a46c2480a709!2m2!1d78.5191087!2d17.3473341?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D"
