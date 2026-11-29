@@ -11,9 +11,9 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Azka & Sumair — Wedding Reception · 04 July 2026" },
-      { name: "description", content: "A grand theatre of love. Join Azka & Sumair for their wedding reception on 4 July 2026, Hyderabad." },
+      { name: "description", content: "A grand theatre of love. Join Azka & Sumair for their wedding reception on 13 December 2026, Hyderabad." },
       { property: "og:title", content: "Azka & Sumair — Wedding Reception" },
-      { property: "og:description", content: "04 July 2026 · After Maghrib · Kings Palace, Gudimalkapur, Hyderabad" },
+      { property: "og:description", content: "13 December 2026 · After Maghrib · Laxmi Gardens, Champapet, Hyderabad" },
     ],
   }),
   component: Invitation,
@@ -140,16 +140,16 @@ function Invitation() {
             <h2 className="mt-4 font-display text-4xl text-gold-gradient sm:text-6xl">Wedding Reception</h2>
             <Divider />
             <div className="grid gap-6 sm:grid-cols-3">
-              <EventCard icon={<Calendar />} label="Date" value="04 July 2026" />
-              <EventCard icon={<Clock />} label="Time" value="After Isha" />
-              <EventCard icon={<MapPin />} label="Venue" value="Kings Palace" />
+              <EventCard icon={<Calendar />} label="Date" value="13 December 2026" />
+              <EventCard icon={<Clock />} label="Time" value="After Magrib" />
+              <EventCard icon={<MapPin />} label="Venue" value="Laxmi Gardens" />
             </div>
             <div className="mt-6 inline-block rounded-lg border border-gold/40 bg-burgundy-deep/50 px-6 py-4 backdrop-blur">
               <p className="font-display text-sm uppercase tracking-[0.3em] text-gold sm:text-base">
-                Isha Prayers in Jamat @ 8:30 PM
+                Maghrib Prayers in Jamat @ 6 PM
               </p>
               <p className="mt-2 font-body text-base italic text-cream/85 sm:text-lg">
-                Majlis e Nikah after the Isha
+                Majlis e Nikah after the Maghrib at Masjid e Firdous
               </p>
             </div>
             <p className="mt-8 font-body text-lg italic text-cream/90 sm:text-xl">
