@@ -42,7 +42,7 @@ function Invitation() {
 
   return (
     <main className="relative min-h-screen overflow-x-hidden">
-      <Curtain open={opened} />
+      <Curtain open={opened} onOpen={() => setOpened(true)} />
     
 
       {/* Pre-open splash */}
