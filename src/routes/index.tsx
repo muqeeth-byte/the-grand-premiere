@@ -10,7 +10,7 @@ import { MusicToggle } from "@/components/MusicToggle";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Azka & Sumair — Wedding Reception · 04 July 2026" },
+      { title: "Azka & Sumair — Wedding Reception · 13 December 2026" },
       { name: "description", content: "A grand theatre of love. Join Azka & Sumair for their wedding reception on 13 December 2026, Hyderabad." },
       { property: "og:title", content: "Azka & Sumair — Wedding Reception" },
       { property: "og:description", content: "13 December 2026 · After Maghrib · Laxmi Gardens, Champapet, Hyderabad" },
@@ -236,7 +236,7 @@ function Invitation() {
         <Divider />
         <p className="font-script text-4xl text-gold-gradient sm:text-5xl">Azka &amp; Sumair</p>
         <p className="mt-3 text-xs uppercase tracking-[0.4em] text-cream/60">
-          We await your presence · 04 · 07 · 2026
+          We await your presence · 13 · 12 · 2026
         </p>
       </footer>
     </main>
