@@ -10,9 +10,9 @@ import { MusicToggle } from "@/components/MusicToggle";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Mariya & Arshad — Wedding Reception · 04 July 2026" },
-      { name: "description", content: "A grand theatre of love. Join Mariya Jaweed & Mohammed Arshad for their wedding reception on 4 July 2026, Hyderabad." },
-      { property: "og:title", content: "Mariya & Arshad — Wedding Reception" },
+      { title: "Azka & Sumair — Wedding Reception · 04 July 2026" },
+      { name: "description", content: "A grand theatre of love. Join Azka & Sumair for their wedding reception on 4 July 2026, Hyderabad." },
+      { property: "og:title", content: "Azka & Sumair — Wedding Reception" },
       { property: "og:description", content: "04 July 2026 · After Maghrib · Kings Palace, Gudimalkapur, Hyderabad" },
     ],
   }),
@@ -86,7 +86,7 @@ function Invitation() {
               transition={{ duration: 1.2, delay: 0.3 }}
               className="relative font-script text-6xl leading-none text-gold-gradient sm:text-8xl md:text-9xl"
             >
-              Mariya
+              Azka
             </motion.h1>
             <div className="relative my-2 flex items-center justify-center gap-3">
               <span className="h-px w-12 bg-gold/60" />
@@ -101,7 +101,7 @@ function Invitation() {
               transition={{ duration: 1.2, delay: 0.6 }}
               className="relative font-script text-6xl leading-none text-gold-gradient sm:text-8xl md:text-9xl"
             >
-              Arshad
+              Sumair
             </motion.h1>
           </div>
 
@@ -234,7 +234,7 @@ function Invitation() {
       {/* FOOTER */}
       <footer className="relative px-4 pb-12 pt-16 text-center">
         <Divider />
-        <p className="font-script text-4xl text-gold-gradient sm:text-5xl">Mariya & Arshad</p>
+        <p className="font-script text-4xl text-gold-gradient sm:text-5xl">Azka &amp; Sumair</p>
         <p className="mt-3 text-xs uppercase tracking-[0.4em] text-cream/60">
           We await your presence · 04 · 07 · 2026
         </p>

@@ -28,7 +28,7 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ error, reset }: { error: unknown; reset: () => void }) {
   const router = useRouter();
   useEffect(() => {
     reportLovableError(error, { boundary: "tanstack_root_error_component" });
@@ -50,9 +50,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Mariya & Arshad — Wedding Reception" },
-      { name: "description", content: "Join us for the wedding reception of Mariya Jaweed & Mohammed Arshad on 7th July 2026 in Hyderabad." },
-      { property: "og:title", content: "Mariya & Arshad — Wedding Reception" },
+      { title: "Azka & Sumair — Wedding Reception" },
+      { name: "description", content: "Join us for the wedding reception of Azka & Sumair on 7th July 2026 in Hyderabad." },
+      { property: "og:title", content: "Azka & Sumair — Wedding Reception" },
       { property: "og:description", content: "A grand theatre of love — 7th July 2026, Hyderabad." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
