@@ -153,7 +153,7 @@ function Invitation() {
               </p>
             </div>
             <p className="mt-8 font-body text-lg italic text-cream/90 sm:text-xl">
-              12-2-706, Ushodaya Colony, Gudi Malkapur Rd,<br />Gudimalkapur, Hyderabad, Telangana 500008
+              Garden Street, 17-1-382/K/6/9&10, Nagarjuna Sagar Ring Rd, Dhani Nagar, Saroor Nagar East, Champapet, Hyderabad, Telangana 500079
             </p>
             
           </motion.div>
@@ -161,7 +161,7 @@ function Invitation() {
           <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }} className="mt-10 overflow-hidden rounded-lg border border-gold/40 shadow-[0_0_40px_rgba(201,168,76,0.2)]">
             <iframe
               title="Wedding Reception Venue"
-              src="https://maps.google.com/maps?q=Kings%20Palace%20Gudimalkapur%20Hyderabad&t=&z=15&ie=UTF8&iwloc=&output=embed"
+              src="https://www.google.com/maps/place/Laxmi+Gardens+Function+Hall/@17.3473357,78.5169214,17z/data=!4m14!1m7!3m6!1s0x3bcb9862b4eb27fb:0x4664a46c2480a709!2sLaxmi+Gardens+Function+Hall!8m2!3d17.3473341!4d78.5191087!16s%2Fg%2F1tdnjkx2!3m5!1s0x3bcb9862b4eb27fb:0x4664a46c2480a709!8m2!3d17.3473341!4d78.5191087!16s%2Fg%2F1tdnjkx2?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D"
               width="100%"
               height="320"
               loading="lazy"
