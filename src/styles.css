@@ -81,3 +81,27 @@
 }
 .animate-shimmer { animation: shimmer 3s ease-in-out infinite; }
 .animate-float-slow { animation: float-slow 6s ease-in-out infinite; }
+/* Faint gold sparkle texture behind all sections */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.35;
+  background-image:
+    radial-gradient(circle, oklch(0.78 0.14 85 / 0.5) 1px, transparent 1.5px),
+    radial-gradient(circle, oklch(0.78 0.14 85 / 0.3) 1px, transparent 1.5px);
+  background-size: 120px 120px, 200px 200px;
+  background-position: 0 0, 60px 90px;
+  animation: sparkle-twinkle 6s ease-in-out infinite alternate;
+}
+
+@keyframes sparkle-twinkle {
+  from { opacity: 0.2; }
+  to { opacity: 0.45; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before { animation: none; }
+}
