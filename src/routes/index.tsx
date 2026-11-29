@@ -45,21 +45,7 @@ function Invitation() {
       <Curtain open={opened} onOpen={() => setOpened(true)} />
     
 
-      {/* Pre-open splash */}
-      {!opened && (
-        <div className="fixed inset-0 z-[60] flex items-center justify-center">
-          <motion.button
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.6, duration: 1 }}
-            onClick={() => setOpened(true)}
-            className="group relative rounded-full border-2 border-gold/80 bg-burgundy-deep/40 px-10 py-4 font-display text-sm uppercase tracking-[0.4em] text-gold backdrop-blur-sm transition hover:bg-gold hover:text-burgundy-deep sm:text-base"
-          >
-            <span className="absolute -inset-1 rounded-full bg-gold/20 opacity-0 blur-xl transition group-hover:opacity-100" />
-            <span className="relative">Raise the Curtain</span>
-          </motion.button>
-        </div>
-      )}
+   
 
       {/* HERO */}
       <section className="spotlight relative flex min-h-screen flex-col items-center justify-center px-4 py-20 text-center">
